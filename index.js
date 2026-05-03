@@ -4,22 +4,15 @@ const PORT = process.env.PORT || 4000;
 const { Sequelize, DataTypes } = require("sequelize");
 const sequelize = require("./config/dbConnection");
 
-const models = {
-  Order: require("./db/models/order")(sequelize, DataTypes),
-  Payment: require("./db/models/payments")(sequelize, DataTypes),
-};
-
-Object.keys(models).forEach((modelName) => {
-  if (models[modelName].associate) {
-    models[modelName].associate(models);
-  }
-});
+const db = require("./db/models");
 
 const app = express();
 
 app.use(express.json());
 
 const orderRoutes = require("./modules/order/order-routes");
+const paymentRoutes = require("./modules/payment/payment-routes");
 app.use("/app", orderRoutes);
+app.use("/payment", paymentRoutes);
 
 app.listen(PORT, () => console.log("Application started", PORT));
